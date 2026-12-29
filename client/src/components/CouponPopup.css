@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ═══════════════════════════════════════
+   OVERLAY
+═══════════════════════════════════════ */
+.cp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 16px;
+  animation: cp-overlay-in 0.25s ease forwards;
+}
+
+.cp-overlay--out {
+  animation: cp-overlay-out 0.28s ease forwards;
+}
+
+@keyframes cp-overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cp-overlay-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════
+   POPUP BOX
+═══════════════════════════════════════ */
+.cp-box {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow:
+    0 4px 6px rgba(0,0,0,0.05),
+    0 20px 60px rgba(0,0,0,0.22);
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+  animation: cp-box-in 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  overflow: hidden;
+}
+
+/* top gradient accent bar */
+.cp-box::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff7a18, #ff4d4f, #ff7a18);
+  background-size: 200% 100%;
+  animation: cp-shimmer 2.5s linear infinite;
+}
+
+@keyframes cp-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.cp-box--out {
+  animation: cp-box-out 0.28s ease forwards;
+}
+
+@keyframes cp-box-in {
+  from { opacity: 0; transform: scale(0.88) translateY(20px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+@keyframes cp-box-out {
+  from { opacity: 1; transform: scale(1)    translateY(0); }
+  to   { opacity: 0; transform: scale(0.92) translateY(12px); }
+}
+
+/* ═══════════════════════════════════════
+   CLOSE BUTTON
+═══════════════════════════════════════ */
+.cp-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: #f3f4f6;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+  color: #666;
+  padding: 0;
+}
+
+.cp-close svg { width: 14px; height: 14px; }
+
+.cp-close:hover {
+  background: #ffe4e4;
+  color: #ff4d4f;
+  transform: scale(1.1) rotate(90deg);
+}
+
+/* ═══════════════════════════════════════
+   BADGE
+═══════════════════════════════════════ */
+.cp-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #fff3e0, #ffe0cc);
+  color: #ff7a18;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  border: 1px solid #ffd0a8;
+}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.cp-hero { margin-bottom: 16px; }
+
+.cp-emoji {
+  font-size: 44px;
+  line-height: 1;
+  margin-bottom: 10px;
+  animation: cp-bounce 1.8s ease infinite;
+}
+
+@keyframes cp-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+.cp-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1f1f1f;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.cp-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════
+   TRUST STRIP
+═══════════════════════════════════════ */
+.cp-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #888;
+  margin: 14px 0 20px;
+  flex-wrap: wrap;
+}
+
+/* ═══════════════════════════════════════
+   INPUT
+═══════════════════════════════════════ */
+.cp-input-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.cp-input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.cp-input {
+  width: 100%;
+  padding: 13px 16px 13px 42px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  color: #1f1f1f;
+  background: #f9fafb;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.cp-input:focus {
+  border-color: #ff4d4f;
+  background: #fff;
+  box-shadow: 0 0 0 3.5px rgba(255, 77, 79, 0.12);
+}
+
+.cp-input::placeholder { color: #aaa; }
+
+/* ═══════════════════════════════════════
+   SUBSCRIBE BUTTON
+═══════════════════════════════════════ */
+.cp-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff7a18 0%, #ff4d4f 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+  box-shadow: 0 4px 18px rgba(255, 77, 79, 0.35);
+  margin-bottom: 12px;
+}
+
+.cp-btn svg { width: 17px; height: 17px; transition: transform 0.2s; }
+
+.cp-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 28px rgba(255, 77, 79, 0.45);
+  filter: brightness(1.06);
+}
+
+.cp-btn:hover svg { transform: translateX(3px); }
+
+.cp-btn:active { transform: scale(0.98); }
+
+/* ═══════════════════════════════════════
+   TERMS
+═══════════════════════════════════════ */
+.cp-terms {
+  font-size: 11px;
+  color: #bbb;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════
+   SUCCESS STATE
+═══════════════════════════════════════ */
+.cp-success-icon {
+  font-size: 50px;
+  margin-bottom: 12px;
+  animation: cp-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cp-pop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ═══════════════════════════════════════
+   COUPON BOX
+═══════════════════════════════════════ */
+.cp-coupon-box {
+  background: linear-gradient(135deg, #fff8f0, #fff3f3);
+  border: 2px dashed #ffb347;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin: 20px 0 10px;
+}
+
+.cp-coupon-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #ff7a18;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.cp-coupon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cp-coupon-code {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1f1f1f;
+  letter-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-copy-btn {
+  padding: 7px 16px;
+  border: 1.5px solid #ff4d4f;
+  border-radius: 8px;
+  background: transparent;
+  color: #ff4d4f;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cp-copy-btn:hover {
+  background: #ff4d4f;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.cp-copy-btn--copied {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: #fff;
+}
+
+.cp-copy-btn--copied:hover {
+  background: #22c55e;
+  border-color: #22c55e;
+}
+
+.cp-coupon-note {
+  font-size: 12px;
+  color: #999;
+  margin: 0 0 20px;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 480px) {
+  .cp-box {
+    padding: 30px 20px 24px;
+    border-radius: 16px;
+  }
+
+  .cp-title { font-size: 22px; }
+  .cp-emoji, .cp-success-icon { font-size: 38px; }
+  .cp-coupon-code { font-size: 22px; letter-spacing: 2px; }
+  .cp-trust { gap: 5px; font-size: 11px; }
+}

@@ -1,0 +1,28 @@
+.skeleton-card {
+  background: #fff;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.skeleton-img {
+  height: 150px;
+  background: #eee;
+  animation: pulse 1.5s infinite;
+}
+
+.skeleton-text {
+  height: 15px;
+  background: #eee;
+  margin-top: 10px;
+  animation: pulse 1.5s infinite;
+}
+
+.small {
+  width: 60%;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
